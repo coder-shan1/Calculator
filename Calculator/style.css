@@ -1,0 +1,96 @@
+html{
+   box-sizing: border-box;
+   height: 100%;
+  
+}
+*, 
+*:before,
+*:after{
+   box-sizing: inherit;
+   margin: 0;
+   padding: 0;
+}
+body{
+    align-items: center;
+    background: linear-gradient(320deg, #4851b0, #1aa06f);
+    display: flex;
+    font-family: 'Roboto', sans-serif;
+    font-display: swap;
+    height: inherit;
+    justify-content: center;
+}
+.wrapper{
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(35, 35, 35, 0.15);
+    color: #121111;
+    flex-basis: 400px;
+    height: 540px;
+        
+    padding: 40px 40px;
+}
+.screen{
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    background: rgba(198, 83, 83, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(35, 35, 35, 0.15);
+    color:#232323;
+    font-size:35px;
+    padding: 20px;
+    text-align: right;
+    width: 328px;
+
+ 
+
+}
+.calc-button-row{
+    display: flex;
+    justify-content: space-between;
+    margin: 5% 0;
+}
+.calc-button{
+    backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.01);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(35, 35, 35, 0.1);
+    color:#232323;
+    flex-basis: 20%;
+    font-family: 'Roboto', sans-serif;
+    font-size: 24px;
+    height: 65px;
+    
+}
+.calc-button:last-child{
+   backdrop-filter: blur(5.5px);
+    -webkit-backdrop-filter: blur(5.5px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.01);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(35, 35, 35, 0.1);
+    color:#f0eaea;
+    background: linear-gradient(320deg, #3a48e0, #24a357);
+}
+.calc-button:last-child:hover{
+   background: linear-gradient(320deg, #a7abda, #24a357);
+    color:inherit;
+   
+}
+.calc-button:hover{
+    /* background: linear-gradient(320deg, #a7abda, #24a357); */
+     background-color:inherit; 
+    color:inherit;
+}
+#clear{
+    flex-basis: 50%;
+}
+#triple{
+    flex-basis: 75%;
+}
+

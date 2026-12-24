@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ATMOS">
+  <defs>
+    <linearGradient id="atmosRing" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4DE"/>
+      <stop offset=".48" stop-color="#F6CD8B"/>
+      <stop offset="1" stop-color="#77B8EE"/>
+    </linearGradient>
+    <linearGradient id="atmosSun" x1="18" y1="18" x2="34" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7BC"/>
+      <stop offset="1" stop-color="#F4A64D"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="21.5" fill="#081426" fill-opacity=".88" stroke="url(#atmosRing)" stroke-width="1.6"/>
+  <path d="M11.5 30.5h25" stroke="#F5F8FF" stroke-opacity=".72" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M16.5 30.5a7.5 7.5 0 0 1 15 0Z" fill="url(#atmosSun)"/>
+  <circle cx="33.2" cy="15.2" r="2.5" fill="#FFF1D8"/>
+  <path d="M13.5 36.2h21" stroke="#F5F8FF" stroke-opacity=".2" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

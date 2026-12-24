@@ -1,0 +1,469 @@
+/* ============================================================================
+   ATMOS — RESPONSIVE LAYOUTS
+   Breakpoints: 1440+ (base), 1180, 1024, 900, 760, 640, 480, 380, 360, 320.
+   The mobile header, forecast, insight cards and error actions are designed
+   specifically for touch rather than simply scaled down.
+   ========================================================================== */
+
+/* ---------------------------------------------------------- Laptop / 1180 --- */
+@media (max-width: 1180px) {
+  .site-header { padding-top: 24px; }
+  .header-inner { gap: 20px; }
+  .hero-card { min-height: 470px; }
+  .panel-head { margin-bottom: 19px; }
+  .outlook-grid, .skeleton-lower { gap: 18px; }
+  .day-row {
+    grid-template-columns: 88px minmax(98px, 1.2fr) 44px minmax(122px, 0.95fr);
+    column-gap: 10px;
+  }
+  .insight-panel, .daily-panel { padding: 26px 24px; }
+  .rain-overview { gap: 14px; padding: 14px; }
+  .insight-tile { gap: 8px; padding: 12px 10px; }
+  .insight-tile-icon { width: 32px; height: 32px; border-radius: 10px; }
+}
+
+/* Keep a 6-tile detail grid breathable on smaller laptops */
+@media (max-width: 1120px) and (min-width: 901px) {
+  .detail-grid[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------------- Laptop 1024 --- */
+@media (max-width: 1024px) {
+  .header-inner { gap: 16px; }
+  .brand-tagline { display: none; }
+  .header-actions { gap: 8px; }
+  .btn--ghost { padding: 0 13px; }
+  .page { margin-top: 24px; }
+  .hero-body { grid-template-columns: minmax(0, 1fr) minmax(190px, 280px); }
+  .hero-art { max-width: 280px; }
+  .detail-card { padding: 20px 18px 18px; }
+  .detail-card::after { right: 18px; left: 18px; }
+  .hour-item { width: 106px; }
+  .day-row {
+    grid-template-columns: 82px minmax(96px, 1.2fr) 42px minmax(116px, 0.95fr);
+    column-gap: 8px;
+    padding: 14px 8px;
+    margin: 0 -8px;
+  }
+  .daily-panel, .insight-panel { padding: 24px 22px; }
+  .day-desc { font-size: 0.8rem; }
+  .day-icon { width: 40px; height: 34px; }
+  .rain-gauge { width: 90px; height: 90px; }
+  .rain-gauge-inner { width: 68px; height: 68px; }
+  .rain-gauge-value { font-size: 1.35rem; }
+}
+
+/* ---------------------------------------------------- Tablet / mobile nav 900 --- */
+@media (max-width: 900px) {
+  .site-header { padding-top: 20px; }
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 12px;
+  }
+  .brand-mark { width: 40px; height: 40px; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .header-actions > .btn--ghost,
+  .header-actions > .unit-toggle { display: none; }
+
+  .menu-toggle { display: inline-grid; }
+
+  .search-form {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  /* The margin moon is desktop set-dressing; mobile cards fill the viewport. */
+  .fx-moon { display: none; }
+
+  /* Animated mobile navigation panel */
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: grid-template-rows 0.38s var(--ease-out), opacity 0.28s var(--ease-soft),
+      visibility 0.28s var(--ease-soft), margin-top 0.38s var(--ease-out);
+  }
+  .mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    margin-top: 4px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .mobile-menu-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(7, 15, 29, 0.94);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    backdrop-filter: blur(24px) saturate(130%);
+    box-shadow: 0 0 0 1px var(--hairline), 0 34px 70px -28px rgba(0, 0, 0, 0.86);
+  }
+  .mobile-menu-block { padding: 16px 16px 0; }
+  .mobile-menu-block:last-child { padding-bottom: 16px; }
+  .menu-label {
+    margin: 0 0 9px;
+    color: var(--ink-muted);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .unit-toggle--wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: 48px;
+  }
+  .unit-toggle--wide .unit-btn { min-width: 0; padding: 0 8px; }
+  .quick-cities { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick-city {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--ink-soft);
+    font-size: 0.77rem;
+    font-weight: 600;
+    transition: background 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+  }
+  .quick-city:hover { border-color: var(--hairline-strong); background: var(--accent-soft); color: var(--ink); }
+
+  .page { margin-top: 22px; }
+
+  /* Hero gets a little more compact on tablets */
+  .hero-card { min-height: 440px; }
+  .hero-body { grid-template-columns: minmax(0, 1fr) minmax(190px, 250px); }
+  .hero-art { max-width: 250px; }
+  .temp-value { font-size: clamp(6rem, 15vw, 9rem); }
+
+  /* Details: 2 rows for 5 tiles (3 + 2), 3 x 2 for 6 tiles */
+  .detail-grid,
+  .detail-grid[data-count="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .detail-card { grid-column: span 2; padding: 20px 22px 18px; }
+  .detail-card::after { right: 22px; left: 22px; }
+  .detail-grid[data-count="5"] .detail-card:nth-last-child(-n + 2) { grid-column: span 3; }
+  .detail-grid[data-count="7"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .detail-grid[data-count="7"] .detail-card { grid-column: span 2; }
+  .detail-grid[data-count="7"] .detail-card:nth-child(n + 5) { grid-column: span 2; }
+  .detail-grid[data-count="7"] .detail-card:last-child { grid-column: 1 / -1; }
+
+  .outlook-grid, .skeleton-lower { grid-template-columns: 1fr; }
+
+  .daily-panel, .insight-panel { padding: 26px 24px; }
+  .insight-panel { gap: 16px; }
+  .day-row {
+    grid-template-columns: 102px minmax(120px, 1.25fr) 48px minmax(150px, 0.95fr);
+    column-gap: 14px;
+    padding: 15px 10px;
+    margin: 0 -10px;
+  }
+  .day-icon { width: 44px; height: 38px; }
+  .insight-panel .summary-block { margin-top: 0; }
+  .insight-foot { margin-top: 0; }
+
+  /* Skeleton responsive */
+  .skeleton-hours { grid-template-columns: repeat(4, 1fr); }
+  .skeleton-hours .sk-hour:nth-child(n + 5) { display: none; }
+}
+
+/* Hide desktop-only note on narrow tablets and below */
+@media (max-width: 760px) {
+  .panel-note--desktop { display: none; }
+  .skeleton-hours { grid-template-columns: repeat(3, 1fr); }
+  .skeleton-hours .sk-hour:nth-child(n + 4) { display: none; }
+}
+
+/* --------------------------------------------------------- Small tablet 640 --- */
+@media (max-width: 640px) {
+  :root { --radius-xl: 26px; --radius-lg: 22px; }
+
+  .site-header { padding-top: 16px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.1rem; letter-spacing: 0.19em; }
+  .search-field { height: 50px; padding-left: 14px; }
+  .btn--search { height: 40px; padding: 0 12px; gap: 5px; }
+
+  .dashboard { gap: 16px; }
+  .skeleton { gap: 16px; }
+  .panel-head { flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-bottom: 17px; }
+  .panel-note { display: none; }
+  .panel-head h2 { margin-top: 6px; font-size: 1.34rem; }
+  .panel-head-actions { gap: 10px; }
+
+  .hero-card { min-height: 0; gap: 18px; padding: 22px 20px 20px; }
+  .hero-top { flex-wrap: wrap; gap: 10px 12px; }
+  .hero-location h1 { margin-top: 10px; font-size: clamp(1.75rem, 7vw, 2.15rem); gap: 4px 10px; }
+  .location-region { font-size: 0.82rem; }
+  .location-region::before { margin-right: 10px; }
+  .hero-time { margin-top: 10px; font-size: 0.76rem; gap: 5px; }
+  .time-tag { height: 20px; padding: 0 7px; font-size: 0.55rem; }
+  .update-pill { height: 30px; padding: 0 10px; font-size: 0.64rem; }
+
+  .hero-body {
+    grid-template-columns: minmax(0, 1fr) clamp(96px, 28vw, 140px);
+    align-items: center;
+    gap: 4px;
+  }
+  .hero-art { max-width: 140px; justify-self: end; }
+  .temp-value { font-size: clamp(4.9rem, 23vw, 7.3rem); }
+  .temp-unit { margin-top: 0.55rem; font-size: 1.5rem; }
+  .condition-row { gap: 8px; margin-top: 9px; }
+  .condition-text { font-size: clamp(1.72rem, 7vw, 2.2rem); }
+  .feels-line { font-size: 0.8rem; gap: 6px; }
+
+  .hero-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding-top: 16px;
+  }
+  .hero-stat { padding-left: 12px; gap: 6px; }
+  .hero-stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .hero-stat-label { font-size: 0.6rem; letter-spacing: 0.13em; }
+  .hero-stat strong { font-size: 1.17rem; }
+
+  /* Details */
+  .details-panel .panel-head { padding: 21px 18px 0; margin-bottom: 16px; }
+  .detail-grid,
+  .detail-grid[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-card,
+  .detail-grid[data-count="5"] .detail-card:nth-last-child(-n + 2) { grid-column: span 1; }
+  .detail-grid[data-count="5"] .detail-card:last-child { grid-column: 1 / -1; }
+  .detail-grid[data-count="7"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-grid[data-count="7"] .detail-card,
+  .detail-grid[data-count="7"] .detail-card:nth-child(n + 5) { grid-column: span 1; }
+  .detail-grid[data-count="7"] .detail-card:last-child { grid-column: 1 / -1; }
+  .detail-card { padding: 16px 15px 15px; }
+  .detail-card::after { right: 15px; left: 15px; }
+  .detail-label { font-size: 0.59rem; letter-spacing: 0.1em; }
+  .detail-icon { width: 30px; height: 30px; border-radius: 9px; }
+  .detail-icon .lucide { width: 15px; height: 15px; }
+  .detail-value { margin-top: 14px; font-size: clamp(1.4rem, 6.2vw, 1.75rem); gap: 3px; }
+  .detail-value .unit { font-size: 0.7rem; margin-left: 2px; }
+  .detail-helper { margin-top: 7px; font-size: 0.72rem; }
+  .detail-meter-slot { margin-top: 12px; }
+
+  /* Hourly */
+  .hourly-panel { padding: 21px 14px 16px; }
+  .hourly-panel .panel-head { padding: 0 4px; margin-bottom: 14px; align-items: center; flex-wrap: nowrap; }
+  .hour-placeholder { display: none; }
+  .hour-item { width: 104px; min-height: 188px; padding: 12px 8px 14px; border-radius: 16px; }
+  .hour-icon { width: 62px; height: 54px; margin: 6px 0 4px; }
+  .hour-temp { font-size: 1.4rem; }
+  .scroll-btn { width: 36px; height: 36px; }
+  .hourly-scroller { padding-bottom: 10px; }
+
+  /* Daily: compact two-line rows with the date on the left */
+  .daily-panel { padding: 21px 16px 14px; }
+  .daily-panel .panel-head { padding: 0 2px; margin-bottom: 12px; }
+  .day-row {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date condition rain"
+      "date range range";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 9px;
+    margin: 0 -6px;
+    padding: 13px 6px;
+  }
+  .day-row.is-today::before { top: 12px; bottom: 12px; }
+  .day-date { align-self: center; gap: 3px; }
+  .day-name { font-size: 0.84rem; }
+  .day-name-long { display: none; }
+  .day-name-short { display: inline; }
+  .day-sub { font-size: 0.58rem; letter-spacing: 0.06em; white-space: nowrap; }
+  .day-condition { gap: 8px; }
+  .day-icon { width: 38px; height: 32px; }
+  .day-desc { font-size: 0.81rem; -webkit-line-clamp: 1; }
+  .day-rain { justify-content: flex-end; font-size: 0.7rem; }
+  .day-range { width: 100%; gap: 8px; font-size: 0.8rem; }
+  .range-low, .range-high { min-width: 28px; }
+  .range-track { height: 5px; }
+
+  /* Insight */
+  .insight-panel { padding: 21px 16px 18px; gap: 14px; }
+  .insight-panel .panel-head { margin-bottom: 0; }
+  .insight-mark { width: 36px; height: 36px; }
+  .rain-overview { padding: 13px 14px; gap: 14px; border-radius: 18px; }
+  .rain-gauge { width: 86px; height: 86px; }
+  .rain-gauge-inner { width: 64px; height: 64px; }
+  .rain-gauge-value { font-size: 1.3rem; }
+  .rain-copy h3 { font-size: 1.06rem; }
+  .rain-copy p { font-size: 0.74rem; margin-top: 5px; }
+  .insight-grid { gap: 8px; }
+  .insight-tile { padding: 12px 10px; gap: 8px; border-radius: 14px; }
+  .insight-tile-icon { width: 32px; height: 32px; border-radius: 10px; }
+  .insight-tile-icon .lucide { width: 15px; height: 15px; }
+  .insight-tile strong { font-size: 0.96rem; }
+  .summary-block { padding: 15px 14px 16px 17px; border-radius: 16px; }
+  .brief-text { font-size: 0.9rem; line-height: 1.68; }
+
+  /* Skeleton */
+  .skeleton-hero { min-height: 0; gap: 20px; padding: 22px 20px; }
+  .skeleton-row .sk-pill { display: none; }
+  .skeleton-hero-body { align-items: flex-end; }
+  .sk-temp { width: 160px; height: 88px; margin-bottom: 14px; }
+  .sk-art { width: 100px; }
+  .skeleton-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 16px; }
+  .sk-stat { height: 40px; }
+  .sk-cell { height: 118px; }
+  .skeleton-cells { grid-template-columns: repeat(2, 1fr); }
+  .skeleton-cells .sk-cell:nth-child(5) { grid-column: 1 / -1; }
+  .skeleton-panel { padding: 20px 16px; }
+  .skeleton-hours { display: flex; gap: 10px; overflow: hidden; margin-top: 18px; }
+  .sk-hour { flex: 0 0 92px; height: 184px; }
+  .sk-row { height: 58px; }
+  .sk-circle { width: 84px; height: 84px; }
+
+  /* Error */
+  .error-state { margin-top: 8px; padding: 34px 20px 36px; }
+  .error-visual { width: 92px; height: 92px; margin-bottom: 22px; }
+  .error-icon { width: 56px; height: 56px; }
+  .error-icon .lucide { width: 23px; height: 23px; }
+  .error-state h1 { font-size: clamp(1.85rem, 8.4vw, 2.5rem); }
+  .error-message { margin-top: 14px; font-size: 0.9rem; line-height: 1.65; }
+  .error-actions { width: 100%; margin-top: 22px; gap: 9px; }
+  .error-actions .btn { flex: 1 1 100%; height: 48px; white-space: normal; }
+
+  .site-footer { padding-bottom: 24px; margin-top: 32px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; gap: 11px; font-size: 0.7rem; }
+
+  .toast-region { right: 14px; bottom: 14px; left: 14px; width: auto; align-items: stretch; }
+}
+
+/* ---------------------------------------------------------------- Mobile 480 --- */
+@media (max-width: 480px) {
+  .brand-tagline { display: none; }
+  .brand-name { font-size: 1.06rem; }
+  .header-actions { gap: 8px; }
+  .search-field input { font-size: 0.9rem; }
+  .hero-location h1 { font-size: 1.75rem; }
+  .condition-text { font-size: 1.78rem; }
+  .temp-value { font-size: clamp(4.7rem, 23.5vw, 6.8rem); }
+  .insight-tile-label { letter-spacing: 0.08em; }
+  .hour-time { font-size: 0.8rem; }
+}
+
+/* ------------------------------------------------------------- Tiny 380 --- */
+@media (max-width: 380px) {
+  .search-btn-text { display: none; }
+  .btn--search { width: 42px; padding: 0; }
+  .btn--search .lucide { width: 17px; height: 17px; }
+  .search-field { gap: 8px; padding-left: 13px; }
+
+  .hero-card { padding: 18px 16px 17px; }
+  .hero-location h1 { font-size: 1.62rem; }
+  .hero-body { grid-template-columns: minmax(0, 1fr) clamp(88px, 27vw, 120px); }
+  .hero-art { max-width: 120px; }
+  .temp-value { font-size: clamp(4.3rem, 22.5vw, 5.9rem); }
+  .temp-unit { font-size: 1.3rem; margin-top: 0.5rem; }
+  .condition-text { font-size: 1.62rem; }
+  .hero-stat strong { font-size: 1.08rem; }
+
+  .detail-card { padding: 14px 12px 13px; }
+  .detail-card::after { right: 12px; left: 12px; }
+  .detail-label { font-size: 0.56rem; letter-spacing: 0.075em; }
+  .detail-icon { width: 28px; height: 28px; }
+  .detail-top { gap: 6px; }
+  .detail-value { font-size: clamp(1.3rem, 6.4vw, 1.55rem); }
+  .detail-helper { font-size: 0.69rem; }
+
+  .daily-panel { padding: 19px 12px 12px; }
+  .day-row { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 8px; }
+  .day-desc { font-size: 0.77rem; }
+  .day-icon { width: 34px; height: 29px; }
+  .day-rain { font-size: 0.67rem; }
+  .day-range { font-size: 0.78rem; gap: 6px; }
+
+  .insight-panel { padding: 19px 13px 16px; }
+  .rain-overview { padding: 12px; gap: 11px; }
+  .rain-gauge { width: 78px; height: 78px; }
+  .rain-gauge-inner { width: 58px; height: 58px; }
+  .rain-gauge-value { font-size: 1.18rem; }
+  .rain-copy h3 { font-size: 0.98rem; }
+  .summary-block { padding: 14px 12px 15px 15px; }
+  .brief-text { font-size: 0.87rem; }
+  .auto-badge { font-size: 0.54rem; padding: 0 7px; }
+}
+
+/* ------------------------------------------------------- Small mobile 360 --- */
+@media (max-width: 360px) {
+  .site-header { padding-top: 14px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-name { font-size: 1rem; }
+  .menu-toggle, .icon-btn { width: 44px; height: 44px; }
+  .search-field { height: 48px; }
+  .btn--search { height: 38px; width: 40px; }
+
+  .hero-time .time-tag { display: none; }
+  .hero-stat-label { letter-spacing: 0.1em; }
+  .hero-stat-label .lucide { width: 13px; height: 13px; }
+
+  .hour-item { width: 98px; }
+  .hourly-panel { padding-right: 12px; padding-left: 12px; }
+
+  .insight-grid { grid-template-columns: 1fr; }
+  .insight-tile { padding: 11px 12px; }
+  .insight-tile-label { letter-spacing: 0.12em; }
+  .rain-overview { align-items: flex-start; }
+  .brief-text { font-size: 0.86rem; }
+}
+
+/* Keep 320px readable without horizontal overflow */
+@media (max-width: 330px) {
+  .page { margin-top: 16px; }
+  .hero-card { padding: 16px 13px 15px; }
+  .hero-location h1 { font-size: 1.5rem; }
+  .hero-body { grid-template-columns: minmax(0, 1fr) 86px; gap: 2px; }
+  .hero-art { max-width: 96px; }
+  .temp-value { font-size: 4.1rem; }
+  .temp-unit { font-size: 1.15rem; margin-top: 0.4rem; }
+  .condition-text { font-size: 1.48rem; }
+  .feels-line { font-size: 0.75rem; }
+  .hero-stat { padding-left: 9px; }
+  .hero-stat strong { font-size: 1rem; }
+
+  .detail-card { padding: 13px 10px 12px; }
+  .detail-card::after { right: 10px; left: 10px; }
+  .detail-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .detail-icon .lucide { width: 14px; height: 14px; }
+  .detail-label { font-size: 0.53rem; letter-spacing: 0.05em; }
+  .detail-value { font-size: 1.28rem; }
+  .detail-value .unit { font-size: 0.64rem; }
+  .detail-helper { font-size: 0.66rem; }
+
+  .day-row { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 7px; }
+  .day-icon { width: 30px; height: 26px; }
+  .day-condition { gap: 6px; }
+  .day-desc { font-size: 0.74rem; }
+  .day-rain .lucide { width: 11px; height: 11px; }
+
+  .insight-panel { padding: 17px 11px 14px; }
+  .rain-gauge { width: 72px; height: 72px; }
+  .rain-gauge-inner { width: 54px; height: 54px; }
+  .rain-gauge-value { font-size: 1.08rem; }
+  .brief-text { font-size: 0.84rem; line-height: 1.62; }
+  .error-state { padding: 28px 14px 30px; }
+}
+
+/* ----------------------------------------------------------- Short screens --- */
+@media (max-height: 620px) and (min-width: 901px) {
+  .site-header { padding-top: 18px; }
+  .hero-card { min-height: 0; gap: 20px; }
+  .temp-value { font-size: clamp(5.6rem, 10.5vw, 8.8rem); }
+}

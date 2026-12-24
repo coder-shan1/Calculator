@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ATMOS is a premium weather experience: current conditions, hourly outlook, a 7-day forecast and a clear daily weather brief.">
+  <meta name="theme-color" content="#061020" id="meta-theme-color">
+  <title>ATMOS — Weather, refined</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/atmos-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Local Lucide icon library (icons only, no framework) -->
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-theme="base" data-daytime="day" data-group="none">
+
+  <a class="skip-link" href="#main-content">Skip to weather</a>
+
+  <!-- Atmosphere: purely decorative, driven by body[data-theme] -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere-bg atmosphere-bg--a is-active"></div>
+    <div class="atmosphere-bg atmosphere-bg--b"></div>
+    <div class="fx-glow"></div>
+    <div class="fx-sun"></div>
+    <div class="fx-moon"></div>
+    <div class="fx-stars">
+      <span class="stars-layer stars-layer--a"></span>
+      <span class="stars-layer stars-layer--b"></span>
+    </div>
+    <div class="fx-clouds">
+      <span class="fx-cloud fx-cloud--1"></span>
+      <span class="fx-cloud fx-cloud--2"></span>
+      <span class="fx-cloud fx-cloud--3"></span>
+    </div>
+    <div class="fx-mist">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="fx-rain">
+      <span class="fx-rain__layer fx-rain__layer--a"></span>
+      <span class="fx-rain__layer fx-rain__layer--b"></span>
+    </div>
+    <div class="fx-snow">
+      <span class="fx-snow__layer fx-snow__layer--a"></span>
+      <span class="fx-snow__layer fx-snow__layer--b"></span>
+    </div>
+    <div class="fx-flash"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ====================================================== HEADER ===== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="./" aria-label="ATMOS — reload current weather">
+        <img class="brand-mark" src="assets/images/atmos-mark.svg" width="40" height="40" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">ATMOS</span>
+          <span class="brand-tagline">Weather nformation</span>
+        </span>
+      </a>
+
+      <form class="search-form" id="search-form" role="search" novalidate>
+        <div class="search-field">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <label class="sr-only" for="city-input">Search for a city</label>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            placeholder="Search city or place"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            maxlength="80"
+            enterkeyhint="search"
+            aria-describedby="search-error">
+          <button class="btn btn--search" id="search-button" type="submit" aria-label="Search weather for this city">
+            <span class="search-btn-text">Search</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="search-error" id="search-error" role="alert" hidden></p>
+      </form>
+
+      <div class="header-actions">
+        <button class="btn btn--ghost js-location" type="button" aria-label="Use my current location">
+          <i data-lucide="locate-fixed" aria-hidden="true"></i>
+          <span class="btn-label">My location</span>
+        </button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-btn is-active" type="button" data-unit="c" aria-pressed="true">°C</button>
+          <button class="unit-btn" type="button" data-unit="f" aria-pressed="false">°F</button>
+        </div>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="menu-icon-open" aria-hidden="true"></i>
+          <i data-lucide="x" class="menu-icon-close" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Weather controls" aria-hidden="true" inert>
+        <div class="mobile-menu-inner">
+          <div class="mobile-menu-block">
+            <p class="menu-label">Temperature unit</p>
+            <div class="unit-toggle unit-toggle--wide" role="group" aria-label="Temperature unit (menu)">
+              <button class="unit-btn is-active" type="button" data-unit="c" aria-pressed="true">°Celsius</button>
+              <button class="unit-btn" type="button" data-unit="f" aria-pressed="false">°Fahrenheit</button>
+            </div>
+          </div>
+          <div class="mobile-menu-block">
+            <button class="btn btn--soft btn--block js-location" type="button" aria-label="Use my current location">
+              <i data-lucide="locate-fixed" aria-hidden="true"></i>
+              <span class="btn-label">Use my current location</span>
+            </button>
+          </div>
+          <div class="mobile-menu-block">
+            <p class="menu-label">Popular places</p>
+            <div class="quick-cities" id="quick-cities"></div>
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== MAIN ===== -->
+  <main class="page" id="main-content" tabindex="-1">
+    <p class="sr-only" id="live-region" role="status" aria-live="polite"></p>
+
+    <!-- Loading skeleton -->
+    <section class="skeleton" id="skeleton" aria-hidden="true">
+      <div class="skeleton-hero skeleton-surface">
+        <div class="skeleton-row">
+          <div>
+            <span class="sk sk-line sk-w-90"></span>
+            <span class="sk sk-title sk-w-220"></span>
+            <span class="sk sk-line sk-w-180"></span>
+          </div>
+          <span class="sk sk-pill"></span>
+        </div>
+        <div class="skeleton-hero-body">
+          <div>
+            <span class="sk sk-temp"></span>
+            <span class="sk sk-line sk-w-200"></span>
+          </div>
+          <span class="sk sk-art"></span>
+        </div>
+        <div class="skeleton-stats">
+          <span class="sk sk-stat"></span><span class="sk sk-stat"></span>
+          <span class="sk sk-stat"></span><span class="sk sk-stat"></span>
+        </div>
+      </div>
+
+      <div class="skeleton-details skeleton-surface">
+        <div class="sk sk-heading"></div>
+        <div class="skeleton-cells">
+          <span class="sk sk-cell"></span><span class="sk sk-cell"></span>
+          <span class="sk sk-cell"></span><span class="sk sk-cell"></span>
+          <span class="sk sk-cell"></span>
+        </div>
+      </div>
+
+      <div class="skeleton-panel skeleton-surface">
+        <div class="sk sk-heading"></div>
+        <div class="skeleton-hours">
+          <span class="sk sk-hour"></span><span class="sk sk-hour"></span>
+          <span class="sk sk-hour"></span><span class="sk sk-hour"></span>
+          <span class="sk sk-hour"></span><span class="sk sk-hour"></span>
+        </div>
+      </div>
+
+      <div class="skeleton-lower">
+        <div class="skeleton-panel skeleton-surface">
+          <div class="sk sk-heading"></div>
+          <span class="sk sk-row"></span><span class="sk sk-row"></span>
+          <span class="sk sk-row"></span><span class="sk sk-row"></span>
+          <span class="sk sk-row"></span>
+        </div>
+        <div class="skeleton-panel skeleton-surface">
+          <div class="sk sk-heading"></div>
+          <span class="sk sk-circle"></span>
+          <span class="sk sk-line sk-w-full"></span>
+          <span class="sk sk-line sk-w-full"></span>
+          <span class="sk sk-line sk-w-70"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather dashboard -->
+    <div class="dashboard" id="dashboard" hidden>
+
+      <!-- Current weather -->
+      <section class="hero-card" aria-labelledby="current-location">
+        <div class="hero-top">
+          <div class="hero-location">
+            <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Current conditions</p>
+            <h1 id="current-location">
+              <span id="place-name">—</span>
+              <span class="location-region" id="place-region"></span>
+            </h1>
+            <p class="hero-time">
+              <i data-lucide="clock" aria-hidden="true"></i>
+              <span id="local-date">—</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="local-time">--:--</span>
+              <span class="time-tag">local time</span>
+            </p>
+          </div>
+          <div class="update-pill" title="Time since the weather data was fetched">
+            <span class="live-dot live-dot--small" aria-hidden="true"></span>
+            <span id="updated-label">Updated just now</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-reading">
+            <div class="temp-lockup">
+              <span class="temp-value" id="current-temp">--</span>
+              <span class="temp-unit" id="current-unit">°C</span>
+            </div>
+            <div class="condition-row">
+              <p class="condition-text" id="condition-text">—</p>
+              <p class="feels-line">
+                <i data-lucide="thermometer" aria-hidden="true"></i>
+                <span>Feels like</span>
+                <strong id="feels-like">—</strong>
+              </p>
+            </div>
+          </div>
+          <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="hero-stat">
+            <span class="hero-stat-label"><i data-lucide="arrow-up" aria-hidden="true"></i>High</span>
+            <strong id="today-high">—</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label"><i data-lucide="arrow-down" aria-hidden="true"></i>Low</span>
+            <strong id="today-low">—</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label"><i data-lucide="sunrise" aria-hidden="true"></i>Sunrise</span>
+            <strong id="sunrise-time">—</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label"><i data-lucide="sunset" aria-hidden="true"></i>Sunset</span>
+            <strong id="sunset-time">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weather details -->
+      <section class="details-panel panel" aria-labelledby="details-title">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Today at a glance</p>
+            <h2 id="details-title">Weather details</h2>
+          </div>
+          <p class="panel-note">Live readings for this location</p>
+        </header>
+        <div class="detail-grid" id="detail-grid" data-count="5"></div>
+      </section>
+
+      <!-- Hourly forecast -->
+      <section class="hourly-panel panel" aria-labelledby="hourly-title">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Short-term outlook</p>
+            <h2 id="hourly-title">Hourly forecast</h2>
+          </div>
+          <div class="panel-head-actions">
+            <span class="panel-note panel-note--desktop">Next 8 hours · Hourly</span>
+            <div class="scroll-controls" role="group" aria-label="Scroll hourly forecast">
+              <button class="scroll-btn" id="hourly-prev" type="button" aria-label="Show earlier hours">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <button class="scroll-btn" id="hourly-next" type="button" aria-label="Show later hours">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </header>
+        <div class="hourly-scroller" id="hourly-scroller" tabindex="0" role="region" aria-label="Hourly forecast, scroll horizontally">
+          <ol class="hourly-track" id="hourly-track"></ol>
+        </div>
+      </section>
+
+      <!-- 7-day forecast + insight -->
+      <div class="outlook-grid">
+        <section class="daily-panel panel" aria-labelledby="daily-title">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">Looking ahead</p>
+              <h2 id="daily-title">7-day forecast</h2>
+            </div>
+            <p class="panel-note">Today and the next six days</p>
+          </header>
+          <ol class="daily-list" id="daily-list"></ol>
+        </section>
+
+        <aside class="insight-panel panel" aria-labelledby="insight-title">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">Weather brief</p>
+              <h2 id="insight-title">Beyond the numbers</h2>
+            </div>
+            <span class="insight-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+          </header>
+
+          <div class="rain-overview">
+            <div class="rain-gauge" id="rain-gauge" style="--rain: 0" role="img" aria-label="Chance of rain in the next 24 hours">
+              <div class="rain-gauge-inner">
+                <span class="rain-gauge-value" id="rain-chance">—</span>
+              </div>
+            </div>
+            <div class="rain-copy">
+              <span class="eyebrow">Next 24 hours</span>
+              <h3 id="rain-title">Chance of rain</h3>
+              <p id="rain-window">—</p>
+            </div>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-tile">
+              <span class="insight-tile-icon"><i data-lucide="sunrise" aria-hidden="true"></i></span>
+              <div>
+                <span class="insight-tile-label">Daylight</span>
+                <strong id="daylight-duration">—</strong>
+              </div>
+            </div>
+            <div class="insight-tile">
+              <span class="insight-tile-icon"><i data-lucide="cloud-rain" aria-hidden="true"></i></span>
+              <div>
+                <span class="insight-tile-label">Wettest day ahead</span>
+                <strong id="wettest-day">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-head">
+              <span class="eyebrow">Sky brief</span>
+              <span class="auto-badge">Auto-generated</span>
+            </div>
+            <p class="brief-text" id="weather-summary">—</p>
+          </div>
+
+          <p class="insight-foot">
+            <i data-lucide="info" aria-hidden="true"></i>
+            Written from live current conditions and forecast data
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Friendly error state -->
+    <section class="error-state panel" id="error-state" aria-labelledby="error-title" hidden></section>
+  </main>
+
+  <!-- ====================================================== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="./" aria-label="ATMOS home">
+        <img src="assets/images/atmos-mark.svg" width="28" height="28" alt="">
+        <span>ATMOS</span>
+      </a>
+      <p class="footer-copy">
+        Weather data by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+        <span aria-hidden="true">·</span>
+        <span id="footer-year">2026</span>
+        <span aria-hidden="true">·</span>
+        Built by <a href="https://github.com/coder-shan1" target="_blank" rel="noopener noreferrer">Shan</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript-card">
+      <strong>ATMOS needs JavaScript.</strong>
+      <p>Please enable JavaScript in your browser to load live weather conditions and forecasts.</p>
+    </div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* ============================================================================
+   ATMOS — MOTION
+   Lightweight CSS animations: atmospheric layers, illustrated icons, panel
+   entrances and micro-interactions. Everything respects reduced motion.
+   ========================================================================== */
+
+@property --rain {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ------------------------------------------------------------ keyframes --- */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@keyframes live-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes cloud-drift-1 {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(16vw, 2vh, 0); }
+}
+@keyframes cloud-drift-2 {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-15vw, 1.5vh, 0); }
+}
+@keyframes cloud-drift-3 {
+  from { transform: translate3d(-6vw, 0, 0); }
+  to { transform: translate3d(9vw, -1vh, 0); }
+}
+
+@keyframes mist-drift {
+  from { transform: translate3d(-5vw, 0, 0); }
+  to { transform: translate3d(8vw, 0, 0); }
+}
+
+@keyframes rain-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, var(--tile, 140px), 0); }
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, var(--tile, 180px), 0); }
+}
+
+@keyframes lightning-flash {
+  0%, 86%, 100% { opacity: 0; }
+  86.6% { opacity: 0.55; }
+  87.2% { opacity: 0.06; }
+  87.8% { opacity: 0.36; }
+  88.6% { opacity: 0; }
+  94% { opacity: 0; }
+  94.5% { opacity: 0.2; }
+  95.2% { opacity: 0; }
+}
+
+@keyframes sun-breathe {
+  from { transform: scale(0.97); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes moon-breathe {
+  from { transform: scale(0.97); }
+  to { transform: scale(1.03); }
+}
+
+@keyframes star-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
+}
+
+/* Weather illustration motion (hero art only) */
+@keyframes wx-rays-spin { to { transform: rotate(360deg); } }
+@keyframes wx-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+@keyframes wx-cloud-bob {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(3px); }
+}
+@keyframes wx-drop-fall {
+  0% { transform: translateY(-3px); opacity: 0.25; }
+  35% { opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+@keyframes wx-flake-fall {
+  0% { transform: translateY(-4px) rotate(0deg); opacity: 0.3; }
+  40% { opacity: 1; }
+  100% { transform: translateY(11px) rotate(50deg); opacity: 0; }
+}
+@keyframes wx-bolt-flash {
+  0%, 38%, 100% { opacity: 1; }
+  40% { opacity: 0.25; }
+  42% { opacity: 1; }
+  44% { opacity: 0.4; }
+  46% { opacity: 1; }
+}
+@keyframes wx-fog-drift {
+  from { transform: translateX(-3px); opacity: 0.6; }
+  to { transform: translateX(3px); opacity: 0.95; }
+}
+
+/* Entrances */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes art-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.92) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+/* -------------------------------------------------------- live indicator --- */
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: live-pulse 2.8s ease-out infinite;
+}
+
+/* ------------------------------------------------------------- atmosphere --- */
+
+.fx-cloud--1 { animation: cloud-drift-1 84s ease-in-out infinite alternate; animation-play-state: paused; }
+.fx-cloud--2 { animation: cloud-drift-2 96s ease-in-out infinite alternate; animation-play-state: paused; }
+.fx-cloud--3 { animation: cloud-drift-3 72s ease-in-out infinite alternate; animation-play-state: paused; }
+
+.fx-mist span:nth-child(1) { animation: mist-drift 48s ease-in-out infinite alternate; animation-play-state: paused; }
+.fx-mist span:nth-child(2) { animation-name: mist-drift; animation-duration: 58s; animation-play-state: paused; }
+.fx-mist span:nth-child(3) { animation-name: mist-drift; animation-duration: 66s; animation-play-state: paused; }
+
+.fx-rain__layer,
+.fx-snow__layer { top: -260px; }
+
+.fx-rain__layer { animation: rain-fall 0.8s linear infinite; animation-play-state: paused; }
+.fx-rain__layer--b { animation-duration: 1.25s; }
+body[data-theme="thunderstorm"] .fx-rain__layer--a { animation-duration: 0.68s; }
+body[data-theme="thunderstorm"] .fx-rain__layer--b { animation-duration: 1.05s; }
+
+.fx-snow__layer { animation: snow-fall 9s linear infinite; animation-play-state: paused; }
+.fx-snow__layer--b { animation-duration: 15s; }
+
+.fx-flash { animation: lightning-flash 13s linear infinite; animation-play-state: paused; }
+body[data-theme="thunderstorm"] .fx-flash { animation-play-state: running; }
+
+.fx-sun { animation: sun-breathe 12s ease-in-out infinite alternate; animation-play-state: paused; }
+body[data-theme="clear-day"] .fx-sun,
+body[data-theme="clouds-day"] .fx-sun,
+body[data-theme="snow"] .fx-sun,
+body[data-theme="mist"] .fx-sun { animation-play-state: running; }
+body[data-daytime="night"] .fx-sun { animation-play-state: paused; }
+
+.fx-moon { animation: moon-breathe 9s ease-in-out infinite alternate; animation-play-state: paused; }
+body[data-theme="clear-night"] .fx-moon,
+body[data-theme="clouds-night"] .fx-moon,
+body[data-theme="thunderstorm"] .fx-moon { animation-play-state: running; }
+
+.stars-layer--b { animation: star-twinkle 5.5s ease-in-out infinite alternate; animation-play-state: paused; }
+body[data-daytime="night"] .stars-layer--b { animation-play-state: running; }
+
+/* ----------------------------------------------------- illustrated icons --- */
+
+.hero-art .wx-rays {
+  transform-box: view-box;
+  transform-origin: 100px 86px;
+  animation: wx-rays-spin 42s linear infinite;
+}
+.hero-art .wx-sun-float,
+.hero-art .wx-moon-float { animation: wx-bob 6.5s ease-in-out infinite alternate; }
+.hero-art .wx-cloud-float { animation: wx-cloud-bob 7s ease-in-out infinite alternate; }
+.hero-art .wx-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wx-drop-fall 1.5s linear infinite;
+}
+.hero-art .wx-drop:nth-of-type(2) { animation-delay: 0.45s; }
+.hero-art .wx-drop:nth-of-type(3) { animation-delay: 0.9s; }
+.hero-art .wx-flake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wx-flake-fall 4.2s ease-in-out infinite;
+}
+.hero-art .wx-flake:nth-of-type(2) { animation-delay: 0.9s; }
+.hero-art .wx-flake:nth-of-type(3) { animation-delay: 1.9s; }
+.hero-art .wx-flake:nth-of-type(4) { animation-delay: 2.8s; }
+.hero-art .wx-fog { animation: wx-fog-drift 5s ease-in-out infinite alternate; }
+.hero-art .wx-bolt { animation: wx-bolt-flash 3.6s ease-in-out infinite; }
+
+/* ----------------------------------------------------------- page entrance --- */
+
+.dashboard.is-revealed .hero-card { animation: reveal-up 0.75s var(--ease-out) both; }
+.dashboard.is-revealed .hero-art { animation: art-enter 1.05s 0.1s var(--ease-out) both; }
+.dashboard.is-revealed .details-panel { animation: reveal-up 0.7s 0.08s var(--ease-out) both; }
+.dashboard.is-revealed .hourly-panel { animation: reveal-up 0.7s 0.16s var(--ease-out) both; }
+.dashboard.is-revealed .daily-panel { animation: reveal-up 0.7s 0.22s var(--ease-out) both; }
+.dashboard.is-revealed .insight-panel { animation: reveal-up 0.7s 0.28s var(--ease-out) both; }
+.dashboard.is-revealed .hour-item { animation: fade-in 0.5s 0.24s both; }
+.dashboard.is-revealed .day-row { animation: fade-in 0.45s both; }
+.dashboard.is-revealed .day-row:nth-child(1) { animation-delay: 0.26s; }
+.dashboard.is-revealed .day-row:nth-child(2) { animation-delay: 0.31s; }
+.dashboard.is-revealed .day-row:nth-child(3) { animation-delay: 0.36s; }
+.dashboard.is-revealed .day-row:nth-child(4) { animation-delay: 0.41s; }
+.dashboard.is-revealed .day-row:nth-child(5) { animation-delay: 0.46s; }
+
+/* ------------------------------------------------------------ error entrance --- */
+
+.error-state.is-visible .error-visual { animation: reveal-up 0.65s var(--ease-out) both; }
+.error-state.is-visible > .eyebrow { animation: reveal-up 0.6s 0.08s var(--ease-out) both; }
+.error-state.is-visible > h1 { animation: reveal-up 0.65s 0.14s var(--ease-out) both; }
+.error-state.is-visible > .error-message { animation: reveal-up 0.65s 0.2s var(--ease-out) both; }
+.error-state.is-visible > .error-actions { animation: reveal-up 0.65s 0.26s var(--ease-out) both; }
+.error-state.is-visible > .error-hint { animation: fade-in 0.6s 0.34s both; }
+
+/* ======================================================= REDUCED MOTION === */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fx-cloud,
+  .fx-mist span,
+  .fx-rain__layer,
+  .fx-snow__layer,
+  .fx-flash,
+  .fx-sun,
+  .fx-moon,
+  .stars-layer,
+  .live-dot::after,
+  .hero-art .wx-rays,
+  .hero-art .wx-sun-float,
+  .hero-art .wx-moon-float,
+  .hero-art .wx-cloud-float,
+  .hero-art .wx-drop,
+  .hero-art .wx-flake,
+  .hero-art .wx-fog,
+  .hero-art .wx-bolt,
+  .error-orbit::before {
+    animation: none !important;
+  }
+
+  .hour-item:hover,
+  .btn:hover,
+  .brand:hover .brand-mark { transform: none !important; }
+}
